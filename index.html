@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bold Fashion E-commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <h1 class="loader-logo">WEARS</h1>
+  </div>
+
+  <!-- Countdown Banner -->
+  <div id="countdown-banner">
+    🔥 FLASH SALE ENDS IN: <span id="countdown-timer">24:00:00</span> 🔥
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <button class="icon-btn mobile-only"><i class="fa-solid fa-bars"></i></button>
+        <div class="nav-links desktop-only">
+          <a href="#new">NEW ARRIVALS</a>
+          <a href="#collections">COLLECTIONS</a>
+          <a href="#sale">SALE</a>
+        </div>
+      </div>
+      <div class="nav-brand">
+        <a href="#">WEARS</a>
+      </div>
+      <div class="nav-right">
+        <button class="icon-btn desktop-only" id="nav-wishlist-btn" style="position:relative;">
+          <i class="fa-regular fa-heart"></i>
+          <span id="wishlist-count" class="cart-badge" style="background:#ff3333;">0</span>
+        </button>
+        <button class="icon-btn" id="nav-cart-btn" style="position:relative;">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+        <button class="icon-btn theme-toggle" id="theme-btn"><i class="fa-regular fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-container">
+    <div class="hero-video-wrapper">
+      <video autoplay loop muted playsinline class="hero-video" src="https://videos.pexels.com/video-files/3205917/3205917-hd_1920_1080_25fps.mp4"></video>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title reveal-text">FEARLESS <br> FASHION</h1>
+      <p class="hero-subtitle reveal-text delay-1">Oversized everything. Own the streets.</p>
+      <button class="hero-cta reveal-text delay-2" id="shop-drop-btn">SHOP THE DROP</button>
+    </div>
+  </header>
+
+  <!-- Product Grid -->
+  <section class="product-grid-section" id="new">
+    <div class="section-header">
+      <h2 class="reveal-text">NEW ARRIVALS</h2>
+      <button class="view-all-btn">VIEW ALL</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <select id="filter-size"><option>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+      <select id="filter-color"><option>Color</option><option>Black</option><option>White</option><option>Grey</option></select>
+      <select id="filter-price"><option>Sort by Price</option><option>Low to High</option><option>High to Low</option></select>
+    </div>
+
+    <div class="grid-container" id="product-grid">
+      <!-- JS will populate products here -->
+    </div>
+  </section>
+
+  <!-- Collections Section -->
+  <section class="product-grid-section" id="collections">
+    <div class="section-header">
+      <h2 class="reveal-text">COLLECTIONS</h2>
+    </div>
+    <div class="grid-container" id="collections-grid">
+    </div>
+  </section>
+
+  <!-- Sale Section -->
+  <section class="product-grid-section" id="sale">
+    <div class="section-header">
+      <h2 class="reveal-text">SALE</h2>
+    </div>
+    <div class="grid-container" id="sale-grid">
+    </div>
+  </section>
+
+  <!-- Quick View Modal -->
+  <div id="quick-view-modal-backdrop" class="hidden">
+    <div class="quick-view-modal">
+      <button class="close-modal" id="close-modal-btn"><i class="fa-solid fa-times"></i></button>
+      <div class="modal-content">
+        <div class="modal-image">
+          <img id="qv-img" src="" alt="Product">
+        </div>
+        <div class="modal-details">
+          <h2 id="qv-name">Product Name</h2>
+          <p class="price" id="qv-price">$0</p>
+          <div class="size-selector">
+            <h4>SIZE</h4>
+            <div class="size-options">
+              <button class="size-btn">S</button>
+              <button class="size-btn">M</button>
+              <button class="size-btn">L</button>
+              <button class="size-btn">XL</button>
+            </div>
+          </div>
+          <button class="add-to-cart-btn">ADD TO CART</button>
+          <p class="description">Premium oversized fit. 100% heavy cotton. Designed for the streets. Drop shoulder, relaxed body.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/01012473975" target="_blank" class="whatsapp-btn">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="instagram-feed">
+      <h3>@WEARS_OFFICIAL</h3>
+      <div class="feed-grid" id="insta-feed">
+        <!-- JS will populate -->
+      </div>
+    </div>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h2>WEARS</h2>
+        <p>Fearless fashion for the bold.</p>
+      </div>
+      <div class="footer-links">
+        <div class="link-group">
+          <h4>SHOP</h4>
+          <a href="#">New Arrivals</a><a href="#">Best Sellers</a><a href="#">Sale</a>
+        </div>
+        <div class="link-group">
+          <h4>HELP</h4>
+          <a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a>
+        </div>
+        <div class="link-group">
+          <h4>SOCIAL</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 WEARS. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal-backdrop" class="hidden">
+    <div class="quick-view-modal" style="max-width: 600px;">
+      <button class="close-modal" id="close-cart-btn"><i class="fa-solid fa-times"></i></button>
+      <div class="modal-content">
+        <div class="modal-details" style="width:100%;">
+          <h2 style="margin-bottom:2rem; text-align:center;">YOUR CART</h2>
+          <div id="cart-items-container" style="max-height: 300px; overflow-y: auto; margin-bottom: 1.5rem; padding-right: 1rem;">
+            <!-- JS will populate cart items -->
+            <p id="empty-cart-msg" style="text-align:center; color:#888;">Your cart is empty.</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:1.5rem; font-weight:bold; border-top: 1px solid rgba(128,128,128,0.2); padding-top: 1rem; margin-bottom: 2rem;">
+            <span>TOTAL:</span>
+            <span>$<span id="cart-total-price">0</span></span>
+          </div>
+          <div id="checkout-section">
+            <h3 style="margin-bottom:1rem; font-size: 1rem; color: #888;">CHECKOUT DETAILS</h3>
+            <input type="text" id="checkout-name" placeholder="Full Name" style="width:100%; padding:1rem; margin-bottom:1rem; background:var(--secondary-color); border:none; color:var(--text-color); font-family:var(--font-body); font-size:1rem; outline:none;">
+            <input type="text" id="checkout-address" placeholder="Shipping Address" style="width:100%; padding:1rem; margin-bottom:1rem; background:var(--secondary-color); border:none; color:var(--text-color); font-family:var(--font-body); font-size:1rem; outline:none;">
+            <button id="checkout-btn" class="hero-cta" style="width:100%;">CONFIRM ORDER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlist-modal-backdrop" class="hidden">
+    <div class="quick-view-modal" style="max-width: 600px;">
+      <button class="close-modal" id="close-wishlist-btn"><i class="fa-solid fa-times"></i></button>
+      <div class="modal-content">
+        <div class="modal-details" style="width:100%;">
+          <h2 style="margin-bottom:2rem; text-align:center;">YOUR WISHLIST</h2>
+          <div id="wishlist-items-container" style="max-height: 400px; overflow-y: auto; margin-bottom: 1.5rem; padding-right: 1rem;">
+            <!-- JS will populate wishlist items -->
+            <p id="empty-wishlist-msg" style="text-align:center; color:#888;">Your wishlist is empty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+</html>
